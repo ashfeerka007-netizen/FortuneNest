@@ -1,0 +1,136 @@
+import { Link } from 'react-router-dom';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { buildWhatsAppUrl, siteConfig } from '../data/siteConfig';
+import { BrandEmblem } from './BotanicalDivider';
+
+const CURRENT_YEAR = new Date().getFullYear();
+
+export function Footer() {
+  return (
+    <footer className="bg-[#073D25] text-[#F7F2E5] border-t border-[#D9AD32]/25">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <BrandEmblem className="h-10 w-10" />
+              <div>
+                <p className="font-serif text-xl font-semibold tracking-[0.14em] text-white">
+                  {siteConfig.propertyName}
+                </p>
+                <p className="text-[10px] tracking-[0.24em] text-[#D9AD32]">
+                  {siteConfig.propertySubtitle}
+                </p>
+              </div>
+            </div>
+            <p className="text-xs font-medium tracking-[0.2em] text-[#D9AD32] uppercase">
+              {siteConfig.tagline}
+            </p>
+            <p className="text-sm leading-relaxed text-[#F7F2E5]/80">
+              {siteConfig.supportingStatement} A serene nature retreat in the lush hills of Vythiri, Wayanad.
+            </p>
+          </div>
+
+          {/* Explore */}
+          <div>
+            <h3 className="font-serif text-lg font-semibold text-white mb-4">Explore</h3>
+            <ul className="space-y-2.5 text-sm text-[#F7F2E5]/80">
+              <li>
+                <Link to="/" className="hover:text-[#D9AD32] transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-[#D9AD32] transition-colors">
+                  About Fortune Nest
+                </Link>
+              </li>
+              <li>
+                <Link to="/accommodation" className="hover:text-[#D9AD32] transition-colors">
+                  Accommodation
+                </Link>
+              </li>
+              <li>
+                <Link to="/experiences" className="hover:text-[#D9AD32] transition-colors">
+                  Experiences &amp; Wayanad
+                </Link>
+              </li>
+              <li>
+                <Link to="/gallery" className="hover:text-[#D9AD32] transition-colors">
+                  Photo Gallery
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-[#D9AD32] transition-colors">
+                  Contact &amp; Directions
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Location */}
+          <div>
+            <h3 className="font-serif text-lg font-semibold text-white mb-4">Location</h3>
+            <div className="flex items-start gap-2.5 text-sm text-[#F7F2E5]/80 leading-relaxed">
+              <MapPin className="h-4 w-4 text-[#D9AD32] shrink-0 mt-1" />
+              <div>
+                {siteConfig.addressLines.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+            </div>
+            <div className="mt-4 text-xs text-[#F7F2E5]/70 space-y-1">
+              <p>Check-in: {siteConfig.checkInOut.checkIn}</p>
+              <p>Check-out: {siteConfig.checkInOut.checkOut}</p>
+            </div>
+          </div>
+
+          {/* Direct Contact */}
+          <div>
+            <h3 className="font-serif text-lg font-semibold text-white mb-4">Reservations</h3>
+            <div className="space-y-3 text-sm text-[#F7F2E5]/85">
+              <a
+                href={siteConfig.contact.phoneHref}
+                className="flex items-center gap-2.5 hover:text-[#D9AD32] transition-colors"
+              >
+                <Phone className="h-4 w-4 text-[#D9AD32]" />
+                <span>{siteConfig.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 hover:text-[#D9AD32] transition-colors"
+              >
+                <MessageCircle className="h-4 w-4 text-[#72A83B]" />
+                <span>WhatsApp Enquiry</span>
+              </a>
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                className="flex items-center gap-2.5 hover:text-[#D9AD32] transition-colors"
+              >
+                <Mail className="h-4 w-4 text-[#D9AD32]" />
+                <span>{siteConfig.contact.email}</span>
+              </a>
+            </div>
+            <a
+              href={siteConfig.map.directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-block rounded-sm border border-[#D9AD32]/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#D9AD32] transition-colors hover:bg-[#D9AD32] hover:text-[#073D25]"
+            >
+              Get Directions
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-xs text-[#F7F2E5]/65 sm:flex-row">
+          <p>
+            &copy; {CURRENT_YEAR} Fortune Nest – Service Villa &amp; Homestay. All rights reserved.
+          </p>
+          <p>Thailakkunnu, Vythiri, Wayanad, Kerala</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
