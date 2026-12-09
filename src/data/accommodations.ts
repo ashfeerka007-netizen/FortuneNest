@@ -30,8 +30,10 @@ export const accommodations: Accommodation[] = [
     tagline: 'Twin bed downstairs with an upstairs single-bed sky-view stay.',
     images: [
       '/images/property-exterior-deck.jpg',
-      '/images/hero-fortune-nest.jpg',
-      '/images/room-cozy-suite.jpg',
+      '/images/aframe-bedroom.jpg',
+      '/images/aframe-loft-skyview.jpg',
+      '/images/aframe-vanity-kettle.jpg',
+      '/images/aframe-bathroom.jpg',
     ],
     description:
       'Our signature A-frame cottage accommodating up to 3 guests, featuring a twin bed arrangement and a cozy upstairs single-bed loft with a sky view.',

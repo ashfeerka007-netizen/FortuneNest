@@ -64,21 +64,21 @@ export function AccommodationDetailPage({ onOpenBooking }: AccommodationDetailPa
             <button
               type="button"
               onClick={() => setLightboxIdx(activeImage)}
-              className="block w-full overflow-hidden rounded-md bg-[#073D25]/10 shadow-md cursor-pointer"
+              className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-md bg-[#073D25] shadow-md cursor-pointer"
             >
               <img
                 src={room.images[activeImage]}
                 alt={room.name}
-                className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                className="h-full w-full object-contain transition-transform duration-500 hover:scale-[1.02]"
               />
             </button>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
               {room.images.map((img, idx) => (
                 <button
                   key={img}
                   type="button"
                   onClick={() => setActiveImage(idx)}
-                  className={`overflow-hidden rounded-sm border-2 transition-all cursor-pointer ${
+                  className={`flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm border-2 bg-[#073D25]/10 transition-all cursor-pointer ${
                     activeImage === idx
                       ? 'border-[#D9AD32] shadow-md'
                       : 'border-transparent opacity-75 hover:opacity-100'
@@ -87,7 +87,7 @@ export function AccommodationDetailPage({ onOpenBooking }: AccommodationDetailPa
                   <img
                     src={img}
                     alt={`${room.name} thumbnail ${idx + 1}`}
-                    className="aspect-[16/10] w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </button>
               ))}
