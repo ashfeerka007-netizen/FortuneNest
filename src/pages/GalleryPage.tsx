@@ -3,6 +3,7 @@ import { BotanicalDivider } from '../components/BotanicalDivider';
 import { Lightbox } from '../components/Lightbox';
 import { galleryCategories, galleryItems, type GalleryCategory } from '../data/gallery';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { assetUrl } from '../utils/assetUrl';
 
 export function GalleryPage() {
   usePageMeta(
@@ -68,7 +69,7 @@ export function GalleryPage() {
                 className="group relative aspect-[4/3] overflow-hidden rounded-md bg-white shadow-sm text-left cursor-pointer"
               >
                 <img
-                  src={item.image}
+                  src={assetUrl(item.image)}
                   alt={item.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

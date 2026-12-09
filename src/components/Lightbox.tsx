@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
 
 export interface LightboxImage {
   image: string;
@@ -68,7 +69,7 @@ export function Lightbox({ images, currentIndex, onClose, onNavigate }: Lightbox
 
       <div className="max-h-[88vh] max-w-5xl text-center">
         <img
-          src={current.image}
+          src={assetUrl(current.image)}
           alt={current.title}
           className="mx-auto max-h-[75vh] w-auto rounded-sm object-contain shadow-2xl"
         />

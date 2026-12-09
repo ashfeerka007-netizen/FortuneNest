@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { BedDouble, Check, Users } from 'lucide-react';
 import type { Accommodation } from '../data/accommodations';
+import { assetUrl } from '../utils/assetUrl';
 
 interface AccommodationCardProps {
   room: Accommodation;
@@ -18,7 +19,7 @@ export function AccommodationCard({ room, onEnquire }: AccommodationCardProps) {
     <article className="group flex flex-col overflow-hidden rounded-md border border-[#073D25]/12 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       <Link to={`/accommodation/${room.slug}`} className="relative aspect-[4/3] overflow-hidden bg-[#073D25]/10">
         <img
-          src={room.images[0]}
+          src={assetUrl(room.images[0])}
           alt={room.name}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

@@ -18,6 +18,7 @@ import { propertyExperiences } from '../data/experiences';
 import { galleryItems } from '../data/gallery';
 import { siteConfig } from '../data/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { assetUrl } from '../utils/assetUrl';
 
 interface HomePageProps {
   onOpenBooking: (preselectedRoom?: string) => void;
@@ -65,7 +66,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
       {/* 1. HERO SECTION */}
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#073D25]">
         <img
-          src="/images/hero-fortune-nest.jpg"
+          src={assetUrl('/images/hero-fortune-nest.jpg')}
           alt="Fortune Nest Service Villa and Homestay surrounded by lush green forest in Vythiri, Wayanad"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
@@ -156,7 +157,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
-                    src={exp.image}
+                    src={assetUrl(exp.image)}
                     alt={exp.title}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -279,7 +280,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 className="group relative aspect-[4/3] overflow-hidden rounded-md bg-[#073D25]/10 text-left cursor-pointer"
               >
                 <img
-                  src={item.image}
+                  src={assetUrl(item.image)}
                   alt={item.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

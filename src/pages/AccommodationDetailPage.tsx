@@ -6,6 +6,7 @@ import { Lightbox } from '../components/Lightbox';
 import { accommodations } from '../data/accommodations';
 import { buildWhatsAppUrl, siteConfig } from '../data/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { assetUrl } from '../utils/assetUrl';
 
 interface AccommodationDetailPageProps {
   onOpenBooking: (preselectedRoom?: string) => void;
@@ -67,7 +68,7 @@ export function AccommodationDetailPage({ onOpenBooking }: AccommodationDetailPa
               className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-md bg-[#073D25] shadow-md cursor-pointer"
             >
               <img
-                src={room.images[activeImage]}
+                src={assetUrl(room.images[activeImage])}
                 alt={room.name}
                 className="h-full w-full object-contain transition-transform duration-500 hover:scale-[1.02]"
               />
@@ -85,7 +86,7 @@ export function AccommodationDetailPage({ onOpenBooking }: AccommodationDetailPa
                   }`}
                 >
                   <img
-                    src={img}
+                    src={assetUrl(img)}
                     alt={`${room.name} thumbnail ${idx + 1}`}
                     className="h-full w-full object-contain"
                   />

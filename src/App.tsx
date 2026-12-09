@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { BookingModal } from './components/BookingModal';
 import { FloatingContactBar } from './components/FloatingContactBar';
 import { Footer } from './components/Footer';
@@ -30,7 +30,7 @@ export function App() {
   };
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ScrollToTop />
       <div className="flex min-h-screen flex-col bg-[#F7F2E5] text-[#073D25]">
         <Navbar onOpenBooking={handleOpenBooking} />
@@ -64,7 +64,7 @@ export function App() {
           onClose={() => setBookingOpen(false)}
         />
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 

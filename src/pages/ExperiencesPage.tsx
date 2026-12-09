@@ -2,6 +2,7 @@ import { Compass } from 'lucide-react';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { propertyExperiences, wayanadDestinations } from '../data/experiences';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { assetUrl } from '../utils/assetUrl';
 
 interface ExperiencesPageProps {
   onOpenBooking: (preselectedRoom?: string) => void;
@@ -51,7 +52,7 @@ export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
               >
                 <div className="aspect-[16/9] overflow-hidden">
                   <img
-                    src={dest.image}
+                    src={assetUrl(dest.image)}
                     alt={dest.name}
                     loading="lazy"
                     className="h-full w-full object-cover"

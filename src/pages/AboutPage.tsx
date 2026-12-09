@@ -1,6 +1,7 @@
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { siteConfig } from '../data/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { assetUrl } from '../utils/assetUrl';
 
 interface AboutPageProps {
   onOpenBooking: (preselectedRoom?: string) => void;
@@ -35,7 +36,7 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="overflow-hidden rounded-md shadow-lg">
             <img
-              src="/images/property-exterior-deck.jpg"
+              src={assetUrl('/images/property-exterior-deck.jpg')}
               alt="Fortune Nest surrounded by Vythiri forest canopy"
               className="aspect-[4/3] w-full object-cover"
             />
@@ -78,7 +79,7 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
           </div>
           <div className="order-1 overflow-hidden rounded-md shadow-lg lg:order-2">
             <img
-              src="/images/wayanad-hills.jpg"
+              src={assetUrl('/images/wayanad-hills.jpg')}
               alt="Misty green mountains of Vythiri, Wayanad"
               className="aspect-[4/3] w-full object-cover"
             />
@@ -91,7 +92,7 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="overflow-hidden rounded-md shadow-lg">
             <img
-              src="/images/room-forest-balcony.jpg"
+              src={assetUrl('/images/room-forest-balcony.jpg')}
               alt="Forest-facing suite at Fortune Nest"
               className="aspect-[4/3] w-full object-cover"
             />
