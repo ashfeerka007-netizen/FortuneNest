@@ -86,12 +86,12 @@ export const wayanadDestinations: DestinationItem[] = [
     image: '/images/wayanad-hills.jpg',
   },
   {
-    id: 'banasura-sagar',
-    name: 'Banasura Sagar Dam',
-    distanceNote: 'Wayanad Highlands',
-    category: 'Scenic Reservoir & Hills',
+    id: 'en-ooru-lakkidi',
+    name: 'En Ooru (Tribal Village), Lakkidi',
+    distanceNote: 'Lakkidi, Vythiri Region',
+    category: 'Tribal Heritage Village',
     description:
-      'Set against the dramatic backdrop of the Banasura hills, this expansive earth dam and island-dotted reservoir is one of Wayanad’s signature landscapes.',
+      'A scenic hilltop tribal heritage village in Lakkidi showcasing Wayanad’s indigenous culture, traditional architecture, handicrafts, and misty valley views.',
     image: '/images/cottage-mist.jpg',
   },
   {

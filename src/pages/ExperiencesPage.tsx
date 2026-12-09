@@ -11,7 +11,7 @@ interface ExperiencesPageProps {
 export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
   usePageMeta(
     'Experiences & Destinations | Fortune Nest – Vythiri, Wayanad',
-    'Discover peaceful forest experiences at Fortune Nest and nearby Wayanad attractions including Pookode Lake, Lakkidi View Point, and Banasura Sagar.'
+    'Discover peaceful forest experiences at Fortune Nest and nearby Wayanad attractions including Pookode Lake, Lakkidi View Point, and En Ooru (Tribal Village), Lakkidi.'
   );
 
   return (

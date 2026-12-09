@@ -48,7 +48,7 @@ const whyChooseItems = [
   {
     icon: Compass,
     title: 'Convenient Access to Wayanad',
-    text: 'Well placed for visiting Pookode Lake, Lakkidi View Point, Banasura Sagar, and Vythiri trails.',
+    text: 'Well placed for visiting Pookode Lake, Lakkidi View Point, En Ooru (Tribal Village), and Vythiri trails.',
   },
 ];
 
