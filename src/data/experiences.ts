@@ -92,7 +92,7 @@ export const wayanadDestinations: DestinationItem[] = [
     category: 'Tribal Heritage Village',
     description:
       'A scenic hilltop tribal heritage village in Lakkidi showcasing Wayanad’s indigenous culture, traditional architecture, handicrafts, and misty valley views.',
-    image: '/images/cottage-mist.jpg',
+    image: '/images/en-ooru-lakkidi.jpg',
   },
   {
     id: 'wayanad-biodiversity',
