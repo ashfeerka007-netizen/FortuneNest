@@ -1,12 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="14" fill="#073D25" />
   <path
-    d="M32 13C24.5 21.5 20 29.5 20 37C20 43.6274 25.3726 49 32 49C38.6274 49 44 43.6274 44 37C44 29.5 39.5 21.5 32 13Z"
+    d="M16 34C18 21 25 14 32 14C39 14 46 21 48 34"
     stroke="#D9AD32"
-    stroke-width="2.4"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M22 31L30 21L36 27L40 23L45 31"
+    stroke="#72A83B"
+    stroke-width="1.8"
+    stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <path d="M32 23V49" stroke="#72A83B" stroke-width="2" stroke-linecap="round" />
-  <path d="M32 33L38 28" stroke="#D9AD32" stroke-width="1.8" stroke-linecap="round" />
-  <path d="M32 38L26 33" stroke="#D9AD32" stroke-width="1.8" stroke-linecap="round" />
+  <path
+    d="M12 43L32 28L52 43"
+    stroke="#FFFFFF"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect x="29" y="35" width="2.4" height="2.4" fill="#F7F2E5" />
+  <rect x="32.6" y="35" width="2.4" height="2.4" fill="#F7F2E5" />
+  <rect x="29" y="38.6" width="2.4" height="2.4" fill="#F7F2E5" />
+  <rect x="32.6" y="38.6" width="2.4" height="2.4" fill="#F7F2E5" />
 </svg>

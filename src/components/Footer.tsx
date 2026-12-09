@@ -13,14 +13,18 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <BrandEmblem className="h-10 w-10" />
+              <BrandEmblem className="h-10 w-12" />
               <div>
-                <p className="font-serif text-xl font-semibold tracking-[0.14em] text-white">
+                <p className="font-serif text-xl font-semibold tracking-[0.14em] text-white leading-none">
                   {siteConfig.propertyName}
                 </p>
-                <p className="text-[10px] tracking-[0.24em] text-[#D9AD32]">
-                  {siteConfig.propertySubtitle}
-                </p>
+                <div className="mt-1 flex items-center gap-2">
+                  <span className="h-px w-4 bg-[#D9AD32]/80" />
+                  <p className="text-[9px] font-semibold tracking-[0.26em] text-[#F7F2E5]">
+                    {siteConfig.propertySubtitle}
+                  </p>
+                  <span className="h-px w-4 bg-[#D9AD32]/80" />
+                </div>
               </div>
             </div>
             <p className="text-xs font-medium tracking-[0.2em] text-[#D9AD32] uppercase">
@@ -96,6 +100,15 @@ export function Footer() {
                 <Phone className="h-4 w-4 text-[#D9AD32]" />
                 <span>{siteConfig.contact.phoneDisplay}</span>
               </a>
+              {siteConfig.contact.secondaryPhoneDisplay && siteConfig.contact.secondaryPhoneHref && (
+                <a
+                  href={siteConfig.contact.secondaryPhoneHref}
+                  className="flex items-center gap-2.5 hover:text-[#D9AD32] transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-[#D9AD32]" />
+                  <span>{siteConfig.contact.secondaryPhoneDisplay}</span>
+                </a>
+              )}
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"

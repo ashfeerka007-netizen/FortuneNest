@@ -35,7 +35,7 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="overflow-hidden rounded-md shadow-lg">
             <img
-              src="/images/hero-forest-villa.jpg"
+              src="/images/property-exterior-deck.jpg"
               alt="Fortune Nest surrounded by Vythiri forest canopy"
               className="aspect-[4/3] w-full object-cover"
             />
@@ -91,8 +91,8 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="overflow-hidden rounded-md shadow-lg">
             <img
-              src="/images/villa-family.jpg"
-              alt="Warm living space at Fortune Nest"
+              src="/images/room-forest-balcony.jpg"
+              alt="Forest-facing suite at Fortune Nest"
               className="aspect-[4/3] w-full object-cover"
             />
           </div>

@@ -22,7 +22,7 @@ export const propertyExperiences: ExperienceItem[] = [
     subtitle: 'Nature • Peace • Silence',
     description:
       'Wake to birdsong and rustling leaves in a quiet enclave away from highway traffic and urban rush.',
-    image: '/images/hero-forest-villa.jpg',
+    image: '/images/property-exterior-deck.jpg',
   },
   {
     id: 'green-mountain-surroundings',
@@ -37,7 +37,7 @@ export const propertyExperiences: ExperienceItem[] = [
     title: 'Relaxing Nature Retreat',
     subtitle: 'Unhurried Moments',
     description:
-      'Stroll along shaded garden paths, enjoy warm tea on the veranda, and reconnect with a slower pace of life.',
+      'Stroll along elevated forest walkways, enjoy warm tea on the deck, and reconnect with a slower pace of life.',
     image: '/images/garden-pathway.jpg',
   },
   {
@@ -46,7 +46,7 @@ export const propertyExperiences: ExperienceItem[] = [
     subtitle: 'Thoughtful Hospitality',
     description:
       'Clean, well-appointed rooms and villa spaces designed for restful sleep and everyday comfort.',
-    image: '/images/suite-canopy.jpg',
+    image: '/images/room-forest-balcony.jpg',
   },
   {
     id: 'family-group-stays',
@@ -54,7 +54,7 @@ export const propertyExperiences: ExperienceItem[] = [
     subtitle: 'Shared Memories',
     description:
       'Spacious villa layouts and peaceful outdoor corners suited for families and small groups travelling together.',
-    image: '/images/villa-family.jpg',
+    image: '/images/room-green-ac.jpg',
   },
   {
     id: 'explore-wayanad',

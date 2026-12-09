@@ -8,7 +8,9 @@ export interface SiteConfig {
   contact: {
     phoneDisplay: string;
     phoneHref: string;
-    whatsappNumber: string; // Digits only with country code, e.g. "919800000000"
+    secondaryPhoneDisplay?: string;
+    secondaryPhoneHref?: string;
+    whatsappNumber: string; // Digits only with country code, e.g. "919946354989"
     email: string;
   };
   map: {
@@ -33,7 +35,7 @@ export interface SiteConfig {
  */
 export const siteConfig: SiteConfig = {
   propertyName: 'FORTUNE NEST',
-  propertySubtitle: 'SERVICE VILLA & HOMESTAY',
+  propertySubtitle: 'HOME STAY',
   tagline: 'Nature • Peace • Silence',
   supportingStatement: 'A Peaceful Forest Ambience.',
   locationShort: 'Thailakkunnu, Vythiri, Wayanad, Kerala.',
@@ -43,9 +45,11 @@ export const siteConfig: SiteConfig = {
     'Wayanad, Kerala, India',
   ],
   contact: {
-    phoneDisplay: '+91 98000 00000',
-    phoneHref: 'tel:+919800000000',
-    whatsappNumber: '919800000000',
+    phoneDisplay: '+91 99463 54989',
+    phoneHref: 'tel:+919946354989',
+    secondaryPhoneDisplay: '+91 99469 24750',
+    secondaryPhoneHref: 'tel:+919946924750',
+    whatsappNumber: '919946354989',
     email: 'stay@fortunenestwayanad.com',
   },
   map: {

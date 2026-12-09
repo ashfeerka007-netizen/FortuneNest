@@ -44,14 +44,18 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-3 group">
-          <BrandEmblem className="h-10 w-10 transition-transform duration-300 group-hover:scale-105" />
+          <BrandEmblem className="h-10 w-12 transition-transform duration-300 group-hover:scale-105" />
           <div className="flex flex-col">
-            <span className="font-serif text-xl font-semibold tracking-[0.14em] text-white sm:text-2xl">
+            <span className="font-serif text-xl font-semibold tracking-[0.14em] text-white sm:text-2xl leading-none">
               {siteConfig.propertyName}
             </span>
-            <span className="text-[10px] font-medium tracking-[0.26em] text-[#D9AD32]">
-              {siteConfig.propertySubtitle}
-            </span>
+            <div className="mt-1 flex items-center gap-2">
+              <span className="h-px flex-1 bg-[#D9AD32]/80" />
+              <span className="text-[9px] font-semibold tracking-[0.28em] text-[#F7F2E5]">
+                {siteConfig.propertySubtitle}
+              </span>
+              <span className="h-px flex-1 bg-[#D9AD32]/80" />
+            </div>
           </div>
         </Link>
 

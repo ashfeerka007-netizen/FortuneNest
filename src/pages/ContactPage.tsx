@@ -73,7 +73,7 @@ export function ContactPage() {
 
                 <div className="flex items-start gap-3">
                   <Phone className="h-5 w-5 text-[#D9AD32] shrink-0 mt-0.5" />
-                  <div>
+                  <div className="flex flex-col space-y-1">
                     <p className="font-semibold text-[#073D25]">Telephone</p>
                     <a
                       href={siteConfig.contact.phoneHref}
@@ -81,6 +81,14 @@ export function ContactPage() {
                     >
                       {siteConfig.contact.phoneDisplay}
                     </a>
+                    {siteConfig.contact.secondaryPhoneDisplay && siteConfig.contact.secondaryPhoneHref && (
+                      <a
+                        href={siteConfig.contact.secondaryPhoneHref}
+                        className="text-[#0B5134] hover:underline"
+                      >
+                        {siteConfig.contact.secondaryPhoneDisplay}
+                      </a>
+                    )}
                   </div>
                 </div>
 

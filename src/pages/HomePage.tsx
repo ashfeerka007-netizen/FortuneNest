@@ -65,9 +65,9 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
       {/* 1. HERO SECTION */}
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#073D25]">
         <img
-          src="/images/hero-forest-villa.jpg"
+          src="/images/hero-fortune-nest.jpg"
           alt="Fortune Nest Service Villa and Homestay surrounded by lush green forest in Vythiri, Wayanad"
-          className="absolute inset-0 h-full w-full object-cover object-center scale-105"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#073D25]/70 via-[#073D25]/45 to-[#073D25]/85" />
 
@@ -79,9 +79,13 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
           <h1 className="animate-fade-up-delay mt-4 font-serif text-5xl font-semibold tracking-[0.12em] text-white sm:text-6xl md:text-7xl">
             {siteConfig.propertyName}
           </h1>
-          <p className="animate-fade-up-delay mt-2 text-xs font-medium uppercase tracking-[0.32em] text-[#F7F2E5]/90 sm:text-sm">
-            {siteConfig.propertySubtitle}
-          </p>
+          <div className="animate-fade-up-delay mx-auto mt-2 flex max-w-xs items-center justify-center gap-3">
+            <span className="h-px flex-1 bg-[#D9AD32]" />
+            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-[#F7F2E5] sm:text-sm">
+              {siteConfig.propertySubtitle}
+            </p>
+            <span className="h-px flex-1 bg-[#D9AD32]" />
+          </div>
 
           <BotanicalDivider light className="my-6" />
 
