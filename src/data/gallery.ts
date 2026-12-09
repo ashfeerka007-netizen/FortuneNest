@@ -42,10 +42,17 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: 'acc-1',
-    title: 'Canopy Forest Balcony Suite',
+    title: 'Valley Forest View Cottage',
     category: 'Accommodation',
-    image: '/images/room-forest-balcony.jpg',
-    caption: 'Spacious forest-facing bedroom opening onto a private balcony in the green canopy.',
+    image: '/images/valley-bedroom-balcony.jpg',
+    caption: 'Queen-sized bed opening via glass sliding door to a private forest-view balcony.',
+  },
+  {
+    id: 'ext-4',
+    title: 'Valley View Cottage Exterior',
+    category: 'Property Exterior',
+    image: '/images/valley-exterior.jpg',
+    caption: 'Two-level forest cottage surrounded by tall trees in Thailakkunnu, Vythiri.',
   },
   {
     id: 'acc-2',

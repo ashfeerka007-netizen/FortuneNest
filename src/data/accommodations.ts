@@ -60,9 +60,11 @@ export const accommodations: Accommodation[] = [
     category: 'Forest View Cottage',
     tagline: 'Queen-sized bed with a glass sliding door opening to the forest valley.',
     images: [
-      '/images/room-forest-balcony.jpg',
-      '/images/garden-pathway.jpg',
-      '/images/property-exterior-deck.jpg',
+      '/images/valley-bedroom-balcony.jpg',
+      '/images/valley-balcony-view.jpg',
+      '/images/valley-bedroom-1.jpg',
+      '/images/valley-bathroom.jpg',
+      '/images/valley-exterior.jpg',
     ],
     description:
       'A serene cottage featuring a Queen-sized bed and a full glass sliding door that opens onto uninterrupted views of the green forest valley.',
