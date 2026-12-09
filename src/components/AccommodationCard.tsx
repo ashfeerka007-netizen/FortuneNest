@@ -75,7 +75,7 @@ export function AccommodationCard({ room, onEnquire }: AccommodationCardProps) {
           ))}
         </ul>
 
-        <div className="mt-6 flex items-center gap-3 pt-2">
+        <div className="mt-auto flex items-center gap-3 pt-6">
           <button
             type="button"
             onClick={() => onEnquire(room.name)}
