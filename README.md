@@ -1,4 +1,4 @@
-# Fortune Nest – Service Villa & Homestay
+# Fortune Nest – Service Villa & Resort
 
 **Location:** Thailakkunnu, Vythiri, Wayanad, Kerala, India  
 **Tagline:** Nature • Peace • Silence
