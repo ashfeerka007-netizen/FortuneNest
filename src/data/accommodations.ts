@@ -94,6 +94,7 @@ export const accommodations: Accommodation[] = [
       '/images/room-cozy-suite.jpg',
       '/images/suite-bay-window-front.jpg',
       '/images/suite-bay-window-angle.jpg',
+      '/images/suite-bathroom.jpg',
     ],
     description:
       'A refined twin-bed suite room featuring a charming bay window overlooking the quiet Vythiri valley and surrounding greenery.',
