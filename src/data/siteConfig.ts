@@ -35,12 +35,12 @@ export interface SiteConfig {
  */
 export const siteConfig: SiteConfig = {
   propertyName: 'FORTUNE NEST',
-  propertySubtitle: 'RESORT',
+  propertySubtitle: 'RESORT & SERVICE VILLA',
   tagline: 'Nature • Peace • Silence',
   supportingStatement: 'A Peaceful Forest Ambience.',
   locationShort: 'Thailakkunnu, Vythiri, Wayanad, Kerala.',
   addressLines: [
-    'Fortune Nest – Service Villa & Resort',
+    'Fortune Nest – Resort & Service Villa',
     'Thailakkunnu, Vythiri,',
     'Wayanad, Kerala, India',
   ],

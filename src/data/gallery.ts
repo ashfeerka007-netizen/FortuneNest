@@ -38,7 +38,7 @@ export const galleryItems: GalleryItem[] = [
     title: 'Fortune Nest Entrance Signage',
     category: 'Property Exterior',
     image: '/images/fortune-nest-signage.jpg',
-    caption: 'Fortune Nest Resort – Nature • Peace • Silence.',
+    caption: 'Fortune Nest Resort & Service Villa – Nature • Peace • Silence.',
   },
   {
     id: 'acc-1',

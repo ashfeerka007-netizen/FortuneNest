@@ -38,7 +38,7 @@ const whyChooseItems = [
   {
     icon: HeartHandshake,
     title: 'Comfortable Hospitality',
-    text: 'Warm, attentive resort hospitality paired with clean, well-maintained villa and suite spaces.',
+    text: 'Warm, attentive hospitality paired with clean, well-maintained resort and service villa spaces.',
   },
   {
     icon: Users,
@@ -54,8 +54,8 @@ const whyChooseItems = [
 
 export function HomePage({ onOpenBooking }: HomePageProps) {
   usePageMeta(
-    'Fortune Nest | Service Villa & Resort in Vythiri, Wayanad',
-    'Fortune Nest – Service Villa and Resort in Thailakkunnu, Vythiri, Wayanad, Kerala. Nature • Peace • Silence. A peaceful forest-ambience retreat.'
+    'Fortune Nest | Resort & Service Villa in Vythiri, Wayanad',
+    'Fortune Nest – Resort and Service Villa in Thailakkunnu, Vythiri, Wayanad, Kerala. Nature • Peace • Silence. A peaceful forest-ambience retreat.'
   );
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -67,7 +67,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#073D25]">
         <img
           src={assetUrl('/images/hero-fortune-nest.jpg')}
-          alt="Fortune Nest Service Villa and Resort surrounded by lush green forest in Vythiri, Wayanad"
+          alt="Fortune Nest Resort and Service Villa surrounded by lush green forest in Vythiri, Wayanad"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#073D25]/70 via-[#073D25]/45 to-[#073D25]/85" />

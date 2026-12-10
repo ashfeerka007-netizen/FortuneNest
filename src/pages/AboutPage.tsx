@@ -10,7 +10,7 @@ interface AboutPageProps {
 export function AboutPage({ onOpenBooking }: AboutPageProps) {
   usePageMeta(
     'About Us | Fortune Nest – Vythiri, Wayanad',
-    'Discover the philosophy and peaceful forest ambience of Fortune Nest Service Villa and Resort in Thailakkunnu, Vythiri, Wayanad.'
+    'Discover the philosophy and peaceful forest ambience of Fortune Nest Resort and Service Villa in Thailakkunnu, Vythiri, Wayanad.'
   );
 
   return (
@@ -26,7 +26,7 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
           </h1>
           <BotanicalDivider light className="my-5" />
           <p className="text-sm leading-relaxed text-[#F7F2E5]/85 sm:text-base">
-            A quiet service villa and resort crafted around stillness, forest greenery, and unhurried Wayanad hospitality.
+            A quiet resort and service villa crafted around stillness, forest greenery, and unhurried Wayanad hospitality.
           </p>
         </div>
       </section>
@@ -50,7 +50,7 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
             </h2>
             <div className="h-px w-14 bg-[#D9AD32]" />
             <p className="text-base leading-relaxed text-[#073D25]/85">
-              Fortune Nest is envisioned as a calm sanctuary where guests can step away from crowded itineraries and experience Wayanad at a gentler pace. Rather than feeling like a busy hotel, the property embraces the warmth of a boutique forest resort and the privacy of a service villa.
+              Fortune Nest is envisioned as a calm sanctuary where guests can step away from crowded itineraries and experience Wayanad at a gentler pace. Rather than feeling like a busy hotel, the property embraces the warmth of a boutique resort and the privacy of a service villa.
             </p>
             <p className="text-base leading-relaxed text-[#073D25]/80">
               Here, mornings begin with cool mountain air, mist drifting through tall trees, and the quiet soundtrack of native birdsong—embodying our simple promise: <em>Nature • Peace • Silence</em>.
