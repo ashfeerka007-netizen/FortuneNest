@@ -77,8 +77,8 @@ export const siteConfig: SiteConfig = {
     secondaryPhoneDisplay: '',
     secondaryPhoneHref: '',
     whatsappNumber: '919446740614',
-    email: 'stay@fortunenestwayanad.com',
-    emailConfirmed: false, // Launch blocker: confirm official email with owner
+    email: 'fortunenestvythiri@gmail.com',
+    emailConfirmed: true,
   },
   map: {
     // Launch blocker: replace with owner-verified Google Maps Place ID & exact coordinates
