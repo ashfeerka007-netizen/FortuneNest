@@ -14,7 +14,7 @@ create extension if not exists btree_gist;
 -- After creating your single owner user in Supabase Auth (Authentication -> Users),
 -- insert their UUID once via the Supabase SQL Editor:
 --   insert into public.authorized_owners (user_id, email)
---   values ('YOUR-AUTH-USER-UUID', 'owner@fortunenestresort.com');
+--   values ('YOUR-AUTH-USER-UUID', 'fortunenestvythiri@gmail.com');
 -- ----------------------------------------------------------------------------
 create table if not exists public.authorized_owners (
   user_id uuid primary key references auth.users(id) on delete cascade,
