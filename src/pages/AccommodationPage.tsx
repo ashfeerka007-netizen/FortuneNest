@@ -1,5 +1,6 @@
 import { AccommodationCard } from '../components/AccommodationCard';
 import { BotanicalDivider } from '../components/BotanicalDivider';
+import { GROUP_ENQUIRY_OPTION } from '../components/BookingEnquiryForm';
 import { accommodations } from '../data/accommodations';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -8,13 +9,19 @@ interface AccommodationPageProps {
 }
 
 export function AccommodationPage({ onOpenBooking }: AccommodationPageProps) {
-  usePageMeta(
-    'Accommodation | Fortune Nest – Vythiri, Wayanad',
-    'Explore private suites, family service villas, and garden cottages at Fortune Nest in Thailakkunnu, Vythiri, Wayanad.'
-  );
+  usePageMeta({
+    title: 'Accommodation | Fortune Nest – Vythiri, Wayanad',
+    description:
+      'Explore A-Frame Cottage, Valley Forest View Cottage, and Suite Room at Fortune Nest in Thailakkunnu, Vythiri, Wayanad.',
+    path: '/accommodation/',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Accommodation', path: '/accommodation/' },
+    ],
+  });
 
   return (
-    <div className="pt-24 bg-[#F7F2E5] min-h-screen">
+    <div className="min-h-screen bg-[#F7F2E5] pt-24">
       <section className="bg-[#073D25] py-16 text-center text-white sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#D9AD32]">
@@ -25,7 +32,7 @@ export function AccommodationPage({ onOpenBooking }: AccommodationPageProps) {
           </h1>
           <BotanicalDivider light className="my-5" />
           <p className="text-sm leading-relaxed text-[#F7F2E5]/85 sm:text-base">
-            Thoughtfully designed suites, cottages, and service villa spaces surrounded by the quiet greenery of Vythiri.
+            Thoughtfully designed cottages and suite spaces surrounded by the quiet greenery of Vythiri.
           </p>
         </div>
       </section>
@@ -47,12 +54,12 @@ export function AccommodationPage({ onOpenBooking }: AccommodationPageProps) {
               Planning a Family Gathering or Group Stay?
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[#073D25]/80">
-              Contact us directly for custom room combinations, multi-night stays, or full-villa enquiries tailored to your group size.
+              Contact us directly for custom room combinations, multi-night stays, or group enquiries tailored to your party size.
             </p>
             <button
               type="button"
-              onClick={() => onOpenBooking('Full Property / Group Enquiry')}
-              className="mt-5 rounded-sm bg-[#073D25] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F2E5] transition-colors hover:bg-[#0B5134] cursor-pointer"
+              onClick={() => onOpenBooking(GROUP_ENQUIRY_OPTION)}
+              className="mt-5 min-h-[48px] rounded-sm bg-[#073D25] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F2E5] transition-colors hover:bg-[#0B5134] cursor-pointer"
             >
               Enquire for Group Stays
             </button>

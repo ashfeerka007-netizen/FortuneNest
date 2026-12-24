@@ -1,21 +1,28 @@
-import { Compass } from 'lucide-react';
+import { Compass, MapPin } from 'lucide-react';
 import { BotanicalDivider } from '../components/BotanicalDivider';
+import { ResponsiveImage } from '../components/ResponsiveImage';
 import { propertyExperiences, wayanadDestinations } from '../data/experiences';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { assetUrl } from '../utils/assetUrl';
+import { trackConversionEvent } from '../utils/analytics';
 
 interface ExperiencesPageProps {
   onOpenBooking: (preselectedRoom?: string) => void;
 }
 
 export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
-  usePageMeta(
-    'Experiences & Destinations | Fortune Nest – Vythiri, Wayanad',
-    'Discover peaceful forest experiences at Fortune Nest and nearby Wayanad attractions including Pookode Lake, Lakkidi View Point, and En Ooru (Tribal Village), Lakkidi.'
-  );
+  usePageMeta({
+    title: 'Experiences & Destinations | Fortune Nest – Vythiri, Wayanad',
+    description:
+      'Discover peaceful forest experiences at Fortune Nest and nearby Wayanad attractions including Pookode Lake, Lakkidi View Point, and En Ooru (Tribal Village), Lakkidi.',
+    path: '/experiences/',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Experiences', path: '/experiences/' },
+    ],
+  });
 
   return (
-    <div className="pt-24 bg-[#F7F2E5] min-h-screen">
+    <div className="min-h-screen bg-[#F7F2E5] pt-24">
       <section className="bg-[#073D25] py-16 text-center text-white sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#D9AD32]">
@@ -26,7 +33,7 @@ export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
           </h1>
           <BotanicalDivider light className="my-5" />
           <p className="text-sm leading-relaxed text-[#F7F2E5]/85 sm:text-base">
-            From quiet mornings in our forest garden to iconic viewpoints, lakes, and rainforest trails across Wayanad.
+            From quiet mornings on our forest walkways to iconic viewpoints, lakes, and cultural landmarks across Wayanad.
           </p>
         </div>
       </section>
@@ -35,7 +42,7 @@ export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <Compass className="mx-auto h-7 w-7 text-[#0B5134]" />
+            <Compass className="mx-auto h-7 w-7 text-[#0B5134]" aria-hidden="true" />
             <h2 className="mt-3 font-serif text-3xl font-semibold text-[#073D25] sm:text-4xl">
               Nearby Wayanad Attractions
             </h2>
@@ -48,20 +55,25 @@ export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
             {wayanadDestinations.map((dest) => (
               <article
                 key={dest.id}
-                className="overflow-hidden rounded-md border border-[#073D25]/12 bg-white shadow-sm"
+                className="flex flex-col overflow-hidden rounded-md border border-[#073D25]/12 bg-white shadow-sm"
               >
-                <div className="aspect-[16/9] overflow-hidden">
-                  <img
-                    src={assetUrl(dest.image)}
-                    alt={dest.name}
-                    loading="lazy"
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <ResponsiveImage
+                    src={dest.image}
+                    alt={dest.imageAlt}
+                    width={640}
+                    height={360}
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="h-full w-full object-cover"
                   />
+                  <span className="absolute left-3 top-3 rounded-sm bg-[#073D25]/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#F7F2E5]">
+                    Surrounding Wayanad Region
+                  </span>
                 </div>
-                <div className="p-6">
+                <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em]">
-                    <span className="text-[#72A83B]">{dest.category}</span>
-                    <span className="text-[#073D25]/60">{dest.distanceNote}</span>
+                    <span className="text-[#0B5134]">{dest.category}</span>
+                    <span className="text-[#073D25]/65">{dest.distanceNote}</span>
                   </div>
                   <h3 className="mt-2 font-serif text-2xl font-semibold text-[#073D25]">
                     {dest.name}
@@ -69,6 +81,23 @@ export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
                   <p className="mt-2.5 text-sm leading-relaxed text-[#073D25]/80">
                     {dest.description}
                   </p>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[#073D25]/10 pt-4 text-xs">
+                    <span className="text-[#073D25]/70">{dest.travelTimeNote}</span>
+                    <a
+                      href={dest.directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackConversionEvent('directions_clicked', {
+                          source: `destination_${dest.id}`,
+                        })
+                      }
+                      className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold uppercase tracking-wider text-[#0B5134] hover:text-[#D9AD32]"
+                    >
+                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      Directions
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
@@ -77,7 +106,7 @@ export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
       </section>
 
       {/* Property Experiences */}
-      <section className="bg-white py-16 sm:py-20 border-t border-[#073D25]/10">
+      <section className="border-t border-[#073D25]/10 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0B5134]">
@@ -95,7 +124,7 @@ export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
                 key={exp.id}
                 className="rounded-md border border-[#073D25]/10 bg-[#F7F2E5]/60 p-6"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#72A83B]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B5134]">
                   {exp.subtitle}
                 </p>
                 <h3 className="mt-1.5 font-serif text-2xl font-semibold text-[#073D25]">
@@ -112,9 +141,9 @@ export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
             <button
               type="button"
               onClick={() => onOpenBooking()}
-              className="rounded-sm bg-[#073D25] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F2E5] transition-colors hover:bg-[#0B5134] cursor-pointer"
+              className="min-h-[48px] rounded-sm bg-[#073D25] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F2E5] transition-colors hover:bg-[#0B5134] cursor-pointer"
             >
-              Book Your Wayanad Retreat
+              Enquire About Your Stay
             </button>
           </div>
         </div>
