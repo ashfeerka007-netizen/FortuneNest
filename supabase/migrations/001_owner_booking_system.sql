@@ -38,6 +38,7 @@ as $$
   );
 $$;
 
+drop policy if exists "Owner can view own owner record" on public.authorized_owners;
 create policy "Owner can view own owner record"
   on public.authorized_owners
   for select
@@ -68,6 +69,7 @@ create table if not exists public.accommodations (
 
 alter table public.accommodations enable row level security;
 
+drop policy if exists "Only authorized owner manages accommodations" on public.accommodations;
 create policy "Only authorized owner manages accommodations"
   on public.accommodations
   for all
@@ -186,6 +188,7 @@ create index if not exists idx_bookings_status on public.bookings (status);
 
 alter table public.bookings enable row level security;
 
+drop policy if exists "Only authorized owner manages bookings" on public.bookings;
 create policy "Only authorized owner manages bookings"
   on public.bookings
   for all
@@ -208,6 +211,7 @@ create table if not exists public.booking_history (
 
 alter table public.booking_history enable row level security;
 
+drop policy if exists "Only authorized owner reads booking history" on public.booking_history;
 create policy "Only authorized owner reads booking history"
   on public.booking_history
   for all
