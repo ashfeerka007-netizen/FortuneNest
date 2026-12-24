@@ -29,13 +29,13 @@ export const accommodations: Accommodation[] = [
   {
     id: 'a-frame-cottage',
     slug: 'a-frame-cottage',
-    name: 'A-Frame Cottage',
+    name: 'Rose Villa',
     category: 'A-Frame Cottage',
     tagline: 'Twin bed downstairs with an upstairs single-bed sky-view stay.',
     shortDescription:
       'Our signature A-frame cottage accommodating up to 3 guests, featuring a twin bed arrangement and a cozy upstairs single-bed loft with a sky view.',
     detailedDescription:
-      'Designed for small families or friends travelling together, the A-Frame Cottage pairs grounded forest comfort with a distinctive upstairs single-bed sky-view stay. Enjoy natural light, peaceful surroundings, and direct access to the sunlit courtyard and outdoor deck.',
+      'Designed for small families or friends travelling together, Rose Villa pairs grounded forest comfort with a distinctive upstairs single-bed sky-view stay. Enjoy natural light, peaceful surroundings, and direct access to the sunlit courtyard and outdoor deck.',
     maxGuests: 3,
     guestCapacityLabel: 'Up to 3 Guests',
     bedConfiguration: 'Twin Bed + Upstairs Single Bed',
@@ -49,38 +49,38 @@ export const accommodations: Accommodation[] = [
     ],
     coverImage: {
       src: '/images/property-exterior-deck.jpg',
-      alt: 'Fortune Nest A-Frame Cottage exterior with sunlit courtyard and outdoor deck surrounded by forest trees',
+      alt: 'Fortune Nest Rose Villa exterior with sunlit courtyard and outdoor deck surrounded by forest trees',
       width: 1200,
       height: 800,
     },
     gallery: [
       {
         src: '/images/property-exterior-deck.jpg',
-        alt: 'A-Frame Cottage exterior, courtyard, and elevated outdoor deck at Fortune Nest',
+        alt: 'Rose Villa exterior, courtyard, and elevated outdoor deck at Fortune Nest',
         width: 1200,
         height: 800,
       },
       {
         src: '/images/aframe-bedroom.jpg',
-        alt: 'A-Frame Cottage main bedroom with olive-green walls, air conditioning, and twin bed',
+        alt: 'Rose Villa main bedroom with olive-green walls, air conditioning, and twin bed',
         width: 1200,
         height: 800,
       },
       {
         src: '/images/aframe-loft-skyview.jpg',
-        alt: 'Upstairs A-Frame Cottage loft with single bed, sloped ceiling, pendant lights, and sky-view window',
+        alt: 'Upstairs Rose Villa loft with single bed, sloped ceiling, pendant lights, and sky-view window',
         width: 800,
         height: 1200,
       },
       {
         src: '/images/aframe-vanity-kettle.jpg',
-        alt: 'A-Frame Cottage vanity nook with illuminated mirror and electric kettle',
+        alt: 'Rose Villa vanity nook with illuminated mirror and electric kettle',
         width: 1200,
         height: 800,
       },
       {
         src: '/images/aframe-bathroom.jpg',
-        alt: 'A-Frame Cottage en-suite modern bathroom with rain shower',
+        alt: 'Rose Villa en-suite modern bathroom with rain shower',
         width: 800,
         height: 1200,
       },
@@ -97,13 +97,13 @@ export const accommodations: Accommodation[] = [
   {
     id: 'valley-forest-view-cottage',
     slug: 'valley-forest-view-cottage',
-    name: 'Valley Forest View Cottage',
+    name: 'Jasmine Villa',
     category: 'Forest View Cottage',
     tagline: 'Queen-sized bed with a glass sliding door opening to the forest valley.',
     shortDescription:
       'A serene cottage featuring a Queen-sized bed and a full glass sliding door that opens onto uninterrupted views of the green forest valley.',
     detailedDescription:
-      'Wake up to mist drifting through the canopy right outside your glass sliding door. The Valley Forest View Cottage offers a comfortable Queen-sized bed, calm earthy tones, and a private balcony sit-out immersed in the quiet greenery of Thailakkunnu.',
+      'Wake up to mist drifting through the canopy right outside your glass sliding door. Jasmine Villa offers a comfortable Queen-sized bed, calm earthy tones, and a private balcony sit-out immersed in the quiet greenery of Thailakkunnu.',
     maxGuests: 2,
     guestCapacityLabel: 'Up to 2 Guests',
     bedConfiguration: '1 Queen Sized Bed',
@@ -117,14 +117,14 @@ export const accommodations: Accommodation[] = [
     ],
     coverImage: {
       src: '/images/valley-bedroom-balcony.jpg',
-      alt: 'Valley Forest View Cottage bedroom with Queen-sized bed and glass sliding door opening to forest balcony',
+      alt: 'Jasmine Villa bedroom with Queen-sized bed and glass sliding door opening to forest balcony',
       width: 1200,
       height: 800,
     },
     gallery: [
       {
         src: '/images/valley-bedroom-balcony.jpg',
-        alt: 'Valley Forest View Cottage interior with Queen bed and glass sliding balcony door',
+        alt: 'Jasmine Villa interior with Queen bed and glass sliding balcony door',
         width: 1200,
         height: 800,
       },
@@ -136,19 +136,19 @@ export const accommodations: Accommodation[] = [
       },
       {
         src: '/images/valley-bedroom-1.jpg',
-        alt: 'Valley Forest View Cottage bedroom with coffered ceiling, pendant lamps, and wardrobe',
+        alt: 'Jasmine Villa bedroom with coffered ceiling, pendant lamps, and wardrobe',
         width: 1200,
         height: 800,
       },
       {
         src: '/images/valley-bathroom.jpg',
-        alt: 'Valley Forest View Cottage en-suite bathroom with marble-style tiles and rain shower',
+        alt: 'Jasmine Villa en-suite bathroom with marble-style tiles and rain shower',
         width: 800,
         height: 1200,
       },
       {
         src: '/images/valley-exterior.jpg',
-        alt: 'Two-level Valley Forest View Cottage exterior nestled among tall trees',
+        alt: 'Two-level Jasmine Villa exterior nestled among tall trees',
         width: 800,
         height: 1200,
       },
@@ -165,13 +165,13 @@ export const accommodations: Accommodation[] = [
   {
     id: 'suite-room',
     slug: 'suite-room',
-    name: 'Suite Room',
+    name: 'Lotus Villa',
     category: 'Valley View Suite',
     tagline: 'Twin bed suite with a sunlit bay window and tranquil valley view.',
     shortDescription:
       'A refined twin-bed suite room featuring a charming bay window overlooking the quiet Vythiri valley and surrounding greenery.',
     detailedDescription:
-      'Thoughtfully appointed for restful mornings and unhurried evenings, the Suite Room combines a comfortable twin-bed setup with a peaceful bay window framing the lush valley below. Ideal for guests seeking quiet comfort in nature.',
+      'Thoughtfully appointed for restful mornings and unhurried evenings, Lotus Villa combines a comfortable twin-bed setup with a peaceful bay window framing the lush valley below. Ideal for guests seeking quiet comfort in nature.',
     maxGuests: 2,
     guestCapacityLabel: 'Up to 2 Guests',
     bedConfiguration: 'Twin Bed',
@@ -185,32 +185,32 @@ export const accommodations: Accommodation[] = [
     ],
     coverImage: {
       src: '/images/room-cozy-suite.jpg',
-      alt: 'Fortune Nest Suite Room with twin bed, desk area, and bay window',
+      alt: 'Fortune Nest Lotus Villa with twin bed, desk area, and bay window',
       width: 1200,
       height: 800,
     },
     gallery: [
       {
         src: '/images/room-cozy-suite.jpg',
-        alt: 'Suite Room wide view showing twin bed, desk nook, and bay window',
+        alt: 'Lotus Villa wide view showing twin bed, desk nook, and bay window',
         width: 1200,
         height: 800,
       },
       {
         src: '/images/suite-bay-window-front.jpg',
-        alt: 'Suite Room front view showing twin bed and bay window ledge',
+        alt: 'Lotus Villa front view showing twin bed and bay window ledge',
         width: 800,
         height: 1200,
       },
       {
         src: '/images/suite-bay-window-angle.jpg',
-        alt: 'Suite Room angled view showing green coffered ceiling and bay window',
+        alt: 'Lotus Villa angled view showing green coffered ceiling and bay window',
         width: 800,
         height: 1200,
       },
       {
         src: '/images/suite-bathroom.jpg',
-        alt: 'Suite Room modern en-suite bathroom with rain shower',
+        alt: 'Lotus Villa modern en-suite bathroom with rain shower',
         width: 800,
         height: 1200,
       },

@@ -41,7 +41,7 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
           <div className="overflow-hidden rounded-md shadow-lg">
             <ResponsiveImage
               src="/images/property-exterior-deck.jpg"
-              alt="Fortune Nest A-Frame Cottage and outdoor deck surrounded by Vythiri forest canopy"
+              alt="Fortune Nest Rose Villa and outdoor deck surrounded by Vythiri forest canopy"
               width={1200}
               height={800}
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -101,7 +101,7 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
           <div className="overflow-hidden rounded-md shadow-lg">
             <ResponsiveImage
               src="/images/valley-bedroom-balcony.jpg"
-              alt="Valley Forest View Cottage bedroom opening to forest balcony at Fortune Nest"
+              alt="Jasmine Villa bedroom opening to forest balcony at Fortune Nest"
               width={1200}
               height={800}
               sizes="(max-width: 1024px) 100vw, 50vw"

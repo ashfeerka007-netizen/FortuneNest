@@ -88,7 +88,7 @@ insert into public.accommodations (
   (
     'FN-AFC-01',
     'a-frame-cottage',
-    'A-Frame Cottage',
+    'Rose Villa',
     'A-Frame Cottage',
     3,
     0,
@@ -102,7 +102,7 @@ insert into public.accommodations (
   (
     'FN-VFV-01',
     'valley-forest-view-cottage',
-    'Valley Forest View Cottage',
+    'Jasmine Villa',
     'Forest View Cottage',
     2,
     0,
@@ -116,7 +116,7 @@ insert into public.accommodations (
   (
     'FN-SR-01',
     'suite-room',
-    'Suite Room',
+    'Lotus Villa',
     'Valley View Suite',
     2,
     0,

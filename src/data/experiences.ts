@@ -59,7 +59,7 @@ export const propertyExperiences: ExperienceItem[] = [
     description:
       'Clean, well-appointed cottages and suite spaces designed for restful sleep and everyday comfort.',
     image: '/images/valley-bedroom-balcony.jpg',
-    imageAlt: 'Valley Forest View Cottage bedroom opening to forest balcony',
+    imageAlt: 'Jasmine Villa bedroom opening to forest balcony',
     isPropertyPhoto: true,
   },
   {
@@ -69,7 +69,7 @@ export const propertyExperiences: ExperienceItem[] = [
     description:
       'Cottages and suite layouts suited for couples, families, and small groups travelling together.',
     image: '/images/aframe-bedroom.jpg',
-    imageAlt: 'A-Frame Cottage bedroom interior at Fortune Nest',
+    imageAlt: 'Rose Villa bedroom interior at Fortune Nest',
     isPropertyPhoto: true,
   },
   {

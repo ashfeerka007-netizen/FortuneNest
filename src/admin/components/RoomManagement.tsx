@@ -180,7 +180,7 @@ export function RoomManagement({ rooms, onRefresh }: RoomManagementProps) {
               <input
                 type="text"
                 required
-                placeholder="e.g. A-Frame Cottage 2"
+                placeholder="e.g. Rose Villa 2"
                 value={newUnit.room_name}
                 onChange={(e) => setNewUnit({ ...newUnit, room_name: e.target.value })}
                 className="min-h-[42px] w-full rounded-sm border border-[#073D25]/25 px-3 text-sm"

@@ -29,7 +29,7 @@ export const faqItems: FaqItem[] = [
     id: 'faq-rooms',
     question: 'What accommodation options are available?',
     answer:
-      'Fortune Nest offers three accommodation categories: A-Frame Cottage (up to 3 guests, twin bed + upstairs single-bed sky-view stay), Valley Forest View Cottage (up to 2 guests, Queen-sized bed with glass sliding door), and Suite Room (up to 2 guests, twin bed with bay window).',
+      'Fortune Nest offers three villas: Rose Villa (up to 3 guests, twin bed + upstairs single-bed sky-view stay), Jasmine Villa (up to 2 guests, Queen-sized bed with glass sliding door), and Lotus Villa (up to 2 guests, twin bed with bay window).',
   },
   {
     id: 'faq-location',
@@ -94,7 +94,7 @@ export const guestPolicies: PolicySection[] = [
     confirmed: false,
     summary: 'Guest capacity depends on the selected cottage or suite category.',
     details: [
-      'A-Frame Cottage accommodates up to 3 guests; Valley Forest View Cottage and Suite Room accommodate up to 2 guests each.',
+      'Rose Villa accommodates up to 3 guests; Jasmine Villa and Lotus Villa accommodate up to 2 guests each.',
       'For larger families or groups, please use the "Help me choose accommodation" or group enquiry option.',
     ],
   },

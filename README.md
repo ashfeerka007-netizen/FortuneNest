@@ -16,7 +16,7 @@ All editable business details, room categories, gallery items, destinations, and
    - `map`: Google Maps `placeId`, `coordinates`, `embedUrl`, `directionsUrl`, `roadAccessNote`, `parkingInfo`, `nearestLandmark`.
    - `analytics`: Optional GA4 configuration (never transmits personal guest data).
 2. **Accommodations** → `src/data/accommodations.ts`
-   - Centralized data model for *A-Frame Cottage*, *Valley Forest View Cottage*, and *Suite Room*.
+   - Centralized data model for *Rose Villa*, *Jasmine Villa*, and *Lotus Villa*.
 3. **Experiences & Destinations** → `src/data/experiences.ts`
    - Property experiences and nearby Wayanad landmarks (*Pookode Lake*, *Lakkidi View Point*, *En Ooru (Tribal Heritage Village), Lakkidi*, *Vythiri Rainforest & Biodiversity*).
 4. **Gallery** → `src/data/gallery.ts`

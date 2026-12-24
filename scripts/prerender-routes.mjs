@@ -16,25 +16,25 @@ const routes = [
     route: 'accommodation/',
     title: 'Accommodation | Fortune Nest – Vythiri, Wayanad',
     description:
-      'Explore A-Frame Cottage, Valley Forest View Cottage, and Suite Room at Fortune Nest in Thailakkunnu, Vythiri, Wayanad.',
+      'Explore Rose Villa, Jasmine Villa, and Lotus Villa at Fortune Nest in Thailakkunnu, Vythiri, Wayanad.',
   },
   {
     route: 'accommodation/a-frame-cottage/',
-    title: 'A-Frame Cottage | Fortune Nest, Vythiri',
+    title: 'Rose Villa | Fortune Nest, Vythiri',
     description:
-      'A-Frame Cottage accommodating up to 3 guests with twin bed downstairs and an upstairs single-bed sky-view stay.',
+      'Rose Villa accommodating up to 3 guests with twin bed downstairs and an upstairs single-bed sky-view stay.',
   },
   {
     route: 'accommodation/valley-forest-view-cottage/',
-    title: 'Valley Forest View Cottage | Fortune Nest, Vythiri',
+    title: 'Jasmine Villa | Fortune Nest, Vythiri',
     description:
-      'Valley Forest View Cottage with Queen-sized bed and glass sliding door opening to a private forest balcony.',
+      'Jasmine Villa with Queen-sized bed and glass sliding door opening to a private forest balcony.',
   },
   {
     route: 'accommodation/suite-room/',
-    title: 'Suite Room | Fortune Nest, Vythiri',
+    title: 'Lotus Villa | Fortune Nest, Vythiri',
     description:
-      'Suite Room with twin bed, sunlit bay window, and tranquil valley views at Fortune Nest, Vythiri.',
+      'Lotus Villa with twin bed, sunlit bay window, and tranquil valley views at Fortune Nest, Vythiri.',
   },
   {
     route: 'experiences/',
