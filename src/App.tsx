@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { BookingModal } from './components/BookingModal';
 import { FloatingContactBar } from './components/FloatingContactBar';
@@ -15,6 +15,8 @@ import { HomePage } from './pages/HomePage';
 import { PoliciesPage } from './pages/PoliciesPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { trackConversionEvent } from './utils/analytics';
+
+const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -40,7 +42,10 @@ function HashCompatRedirect() {
   return null;
 }
 
-export function App() {
+function AppShell() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedRoom, setSelectedRoom] = useState<string | undefined>(undefined);
 
@@ -53,10 +58,24 @@ export function App() {
     });
   };
 
+  if (isAdminRoute) {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#073D25] text-[#F7F2E5]">
+            <p className="text-sm tracking-wider">Loading Owner Booking Desk...</p>
+          </div>
+        }
+      >
+        <Routes>
+          <Route path="/admin/*" element={<AdminApp />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <ScrollToTop />
-      <HashCompatRedirect />
+    <>
       <div
         className="flex min-h-screen flex-col bg-[#F7F2E5] text-[#073D25]"
         inert={bookingOpen || undefined}
@@ -112,6 +131,16 @@ export function App() {
         preselectedRoom={selectedRoom}
         onClose={() => setBookingOpen(false)}
       />
+    </>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollToTop />
+      <HashCompatRedirect />
+      <AppShell />
     </BrowserRouter>
   );
 }

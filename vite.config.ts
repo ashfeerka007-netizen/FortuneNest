@@ -11,6 +11,7 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('react-router')) return 'vendor-router';
           if (id.includes('lucide-react')) return 'vendor-icons';
+          if (id.includes('@supabase')) return 'vendor-supabase';
         },
       },
     },

@@ -66,6 +66,12 @@ const routes = [
     description:
       'Booking enquiry policy, check-in/out schedule, guest capacity, and property etiquette for Fortune Nest, Vythiri.',
   },
+  {
+    route: 'admin/',
+    title: 'Owner Booking Desk | Fortune Nest',
+    description: 'Authorized owner booking management dashboard for Fortune Nest.',
+    noindex: true,
+  },
 ];
 
 function escapeHtml(str) {
@@ -97,6 +103,13 @@ for (const item of routes) {
       /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/s,
       `<link rel="canonical" href="${canonical}" />`
     );
+
+  if (item.noindex) {
+    html = html.replace(
+      /<\/head>/i,
+      `  <meta name="robots" content="noindex, nofollow" />\n  </head>`
+    );
+  }
 
   const outDir = path.join(distDir, item.route);
   fs.mkdirSync(outDir, { recursive: true });
