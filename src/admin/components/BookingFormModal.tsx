@@ -37,8 +37,8 @@ export function BookingFormModal({
   onClose,
   onSaved,
 }: BookingFormModalProps) {
-  const defaultCheckIn =
-    existingBooking?.check_in || initialCheckIn || new Date().toISOString().slice(0, 10);
+  const [fallbackToday] = useState(() => new Date().toISOString().slice(0, 10));
+  const defaultCheckIn = existingBooking?.check_in || initialCheckIn || fallbackToday;
 
   const [accommodationId, setAccommodationId] = useState(
     existingBooking?.accommodation_id || initialRoomId || rooms[0]?.id || ''

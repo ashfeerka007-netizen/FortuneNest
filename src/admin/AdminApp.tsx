@@ -16,7 +16,9 @@ type AdminTab = 'dashboard' | 'calendar' | 'bookings' | 'rooms';
 
 export default function AdminApp() {
   const [session, setSession] = useState<Session | null>(null);
-  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [checkingAuth, setCheckingAuth] = useState(
+    isSupabaseConfigured && Boolean(supabase)
+  );
   const [isAuthorizedOwner, setIsAuthorizedOwner] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
@@ -75,7 +77,6 @@ export default function AdminApp() {
 
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) {
-      setCheckingAuth(false);
       return;
     }
 
@@ -95,10 +96,20 @@ export default function AdminApp() {
   }, [verifyOwnerAndLoad]);
 
   useEffect(() => {
-    if (isAuthorizedOwner) {
-      loadData();
-    }
-  }, [isAuthorizedOwner, loadData]);
+    if (!isAuthorizedOwner || !supabase) return;
+    let cancelled = false;
+    Promise.all([
+      supabase.from('accommodations').select('*').order('sort_order', { ascending: true }),
+      supabase.from('bookings').select('*').order('check_in', { ascending: true }),
+    ]).then(([roomsRes, bookingsRes]) => {
+      if (cancelled) return;
+      if (roomsRes.data) setRooms(roomsRes.data as AdminAccommodation[]);
+      if (bookingsRes.data) setBookings(bookingsRes.data as BookingRecord[]);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthorizedOwner]);
 
   if (checkingAuth) {
     return (

@@ -40,7 +40,7 @@ export function BookingCalendar({
     [startDate, dayCount]
   );
 
-  const todayIso = toIsoDate(new Date());
+  const [todayIso] = useState(() => toIsoDate(new Date()));
 
   return (
     <div className="space-y-4">
