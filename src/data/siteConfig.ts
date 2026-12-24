@@ -15,8 +15,8 @@ export interface SiteConfig {
   contact: {
     phoneDisplay: string;
     phoneHref: string;
-    secondaryPhoneDisplay: string;
-    secondaryPhoneHref: string;
+    secondaryPhoneDisplay?: string;
+    secondaryPhoneHref?: string;
     whatsappNumber: string;
     email: string;
     emailConfirmed: boolean;
@@ -72,11 +72,11 @@ export const siteConfig: SiteConfig = {
   fullAddressText:
     'Fortune Nest – Resort & Service Villa, Thailakkunnu, Vythiri, Wayanad, Kerala, India',
   contact: {
-    phoneDisplay: '+91 99463 54989',
-    phoneHref: 'tel:+919946354989',
-    secondaryPhoneDisplay: '+91 99469 24750',
-    secondaryPhoneHref: 'tel:+919946924750',
-    whatsappNumber: '919946354989',
+    phoneDisplay: '+91 94467 40614',
+    phoneHref: 'tel:+919446740614',
+    secondaryPhoneDisplay: '',
+    secondaryPhoneHref: '',
+    whatsappNumber: '919446740614',
     email: 'stay@fortunenestwayanad.com',
     emailConfirmed: false, // Launch blocker: confirm official email with owner
   },

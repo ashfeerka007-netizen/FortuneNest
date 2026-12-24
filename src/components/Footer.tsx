@@ -112,14 +112,16 @@ export function Footer() {
                 <Phone className="h-4 w-4 text-[#D9AD32]" aria-hidden="true" />
                 <span>{siteConfig.contact.phoneDisplay}</span>
               </a>
-              <a
-                href={siteConfig.contact.secondaryPhoneHref}
-                onClick={() => trackConversionEvent('telephone_clicked', { source: 'footer_secondary' })}
-                className="flex items-center gap-2.5 transition-colors hover:text-[#D9AD32]"
-              >
-                <Phone className="h-4 w-4 text-[#D9AD32]" aria-hidden="true" />
-                <span>{siteConfig.contact.secondaryPhoneDisplay}</span>
-              </a>
+              {siteConfig.contact.secondaryPhoneDisplay && siteConfig.contact.secondaryPhoneHref && (
+                <a
+                  href={siteConfig.contact.secondaryPhoneHref}
+                  onClick={() => trackConversionEvent('telephone_clicked', { source: 'footer_secondary' })}
+                  className="flex items-center gap-2.5 transition-colors hover:text-[#D9AD32]"
+                >
+                  <Phone className="h-4 w-4 text-[#D9AD32]" aria-hidden="true" />
+                  <span>{siteConfig.contact.secondaryPhoneDisplay}</span>
+                </a>
+              )}
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"

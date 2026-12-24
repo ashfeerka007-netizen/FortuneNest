@@ -66,15 +66,20 @@ export function ContactPage() {
                     >
                       {siteConfig.contact.phoneDisplay}
                     </a>
-                    <a
-                      href={siteConfig.contact.secondaryPhoneHref}
-                      onClick={() =>
-                        trackConversionEvent('telephone_clicked', { source: 'contact_page_secondary' })
-                      }
-                      className="text-[#0B5134] hover:underline"
-                    >
-                      {siteConfig.contact.secondaryPhoneDisplay}
-                    </a>
+                    {siteConfig.contact.secondaryPhoneDisplay &&
+                      siteConfig.contact.secondaryPhoneHref && (
+                        <a
+                          href={siteConfig.contact.secondaryPhoneHref}
+                          onClick={() =>
+                            trackConversionEvent('telephone_clicked', {
+                              source: 'contact_page_secondary',
+                            })
+                          }
+                          className="text-[#0B5134] hover:underline"
+                        >
+                          {siteConfig.contact.secondaryPhoneDisplay}
+                        </a>
+                      )}
                   </div>
                 </div>
 
