@@ -1,21 +1,26 @@
 import { BotanicalDivider } from '../components/BotanicalDivider';
+import { ResponsiveImage } from '../components/ResponsiveImage';
 import { siteConfig } from '../data/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { assetUrl } from '../utils/assetUrl';
 
 interface AboutPageProps {
   onOpenBooking: (preselectedRoom?: string) => void;
 }
 
 export function AboutPage({ onOpenBooking }: AboutPageProps) {
-  usePageMeta(
-    'About Us | Fortune Nest – Vythiri, Wayanad',
-    'Discover the philosophy and peaceful forest ambience of Fortune Nest Resort and Service Villa in Thailakkunnu, Vythiri, Wayanad.'
-  );
+  usePageMeta({
+    title: 'About Us | Fortune Nest – Resort & Service Villa in Vythiri, Wayanad',
+    description:
+      'Discover the philosophy and peaceful forest ambience of Fortune Nest Resort and Service Villa in Thailakkunnu, Vythiri, Wayanad.',
+    path: '/about/',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'About Us', path: '/about/' },
+    ],
+  });
 
   return (
-    <div className="pt-24 bg-[#F7F2E5]">
-      {/* Header Banner */}
+    <div className="bg-[#F7F2E5] pt-24">
       <section className="bg-[#073D25] py-16 text-center text-white sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#D9AD32]">
@@ -31,13 +36,15 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Story Section 1: The Concept */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="overflow-hidden rounded-md shadow-lg">
-            <img
-              src={assetUrl('/images/property-exterior-deck.jpg')}
-              alt="Fortune Nest surrounded by Vythiri forest canopy"
+            <ResponsiveImage
+              src="/images/property-exterior-deck.jpg"
+              alt="Fortune Nest A-Frame Cottage and outdoor deck surrounded by Vythiri forest canopy"
+              width={1200}
+              height={800}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="aspect-[4/3] w-full object-cover"
             />
           </div>
@@ -59,8 +66,7 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Story Section 2: Vythiri & Biodiversity */}
-      <section className="bg-white py-16 sm:py-24 border-y border-[#073D25]/10">
+      <section className="border-y border-[#073D25]/10 bg-white py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="order-2 space-y-5 lg:order-1">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0B5134]">
@@ -71,29 +77,34 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
             </h2>
             <div className="h-px w-14 bg-[#D9AD32]" />
             <p className="text-base leading-relaxed text-[#073D25]/85">
-              Located in Thailakkunnu, Vythiri, Fortune Nest sits within one of Wayanad’s most verdant pockets of the Western Ghats. Lush foliage, shaded garden walkways, and rolling green slopes frame every view.
+              Located in Thailakkunnu, Vythiri, Fortune Nest sits within one of Wayanad’s most verdant pockets of the Western Ghats. Lush foliage, elevated forest walkways, and rolling green slopes frame every view.
             </p>
             <p className="text-base leading-relaxed text-[#073D25]/80">
               The surrounding canopy supports rich Western Ghats biodiversity—from tropical ferns and coffee-shaded groves to native wildlife like the Malabar giant squirrel—reminding guests of the living forest right outside their veranda.
             </p>
           </div>
           <div className="order-1 overflow-hidden rounded-md shadow-lg lg:order-2">
-            <img
-              src={assetUrl('/images/wayanad-hills.jpg')}
+            <ResponsiveImage
+              src="/images/wayanad-hills.jpg"
               alt="Misty green mountains of Vythiri, Wayanad"
+              width={1200}
+              height={800}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="aspect-[4/3] w-full object-cover"
             />
           </div>
         </div>
       </section>
 
-      {/* Story Section 3: Hospitality Philosophy */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="overflow-hidden rounded-md shadow-lg">
-            <img
-              src={assetUrl('/images/room-forest-balcony.jpg')}
-              alt="Forest-facing suite at Fortune Nest"
+            <ResponsiveImage
+              src="/images/valley-bedroom-balcony.jpg"
+              alt="Valley Forest View Cottage bedroom opening to forest balcony at Fortune Nest"
+              width={1200}
+              height={800}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="aspect-[4/3] w-full object-cover"
             />
           </div>
@@ -112,9 +123,9 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
               <button
                 type="button"
                 onClick={() => onOpenBooking()}
-                className="rounded-sm bg-[#073D25] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F2E5] transition-colors hover:bg-[#0B5134] cursor-pointer"
+                className="min-h-[48px] rounded-sm bg-[#073D25] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F2E5] transition-colors hover:bg-[#0B5134] cursor-pointer"
               >
-                Plan Your Stay
+                Enquire About Your Stay
               </button>
             </div>
           </div>
