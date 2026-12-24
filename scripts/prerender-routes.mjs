@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const distDir = path.resolve('dist');
 const templatePath = path.join(distDir, 'index.html');
-const baseUrl = (process.env.VITE_PRODUCTION_URL || 'https://ashfeerka007-netizen.github.io/FortuneNest').replace(/\/$/, '');
+const baseUrl = (process.env.VITE_PRODUCTION_URL || 'https://www.fortunenestresort.com').replace(/\/$/, '');
 
 const routes = [
   {

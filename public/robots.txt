@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ashfeerka007-netizen.github.io/FortuneNest/sitemap.xml
+Sitemap: https://www.fortunenestresort.com/sitemap.xml

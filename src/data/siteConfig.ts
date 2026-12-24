@@ -53,7 +53,7 @@ export interface SiteConfig {
  * analytics IDs, and check-in/out timings in this single file.
  */
 export const siteConfig: SiteConfig = {
-  productionUrl: 'https://ashfeerka007-netizen.github.io/FortuneNest',
+  productionUrl: 'https://www.fortunenestresort.com',
   googleSearchConsoleVerification: '',
   analytics: {
     ga4MeasurementId: '',
