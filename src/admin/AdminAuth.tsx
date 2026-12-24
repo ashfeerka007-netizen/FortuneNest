@@ -6,15 +6,29 @@ import { isSupabaseConfigured, supabase } from '../lib/supabaseClient';
 
 interface AdminAuthProps {
   authError?: string | null;
+  recoveryMode?: boolean;
+  onClearAuthError?: () => void;
+  onPasswordUpdated?: () => void;
 }
 
-export function AdminAuth({ authError }: AdminAuthProps) {
+export function AdminAuth({
+  authError,
+  recoveryMode = false,
+  onClearAuthError,
+  onPasswordUpdated,
+}: AdminAuthProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
   const [mode, setMode] = useState<'login' | 'reset'>('login');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(authError || null);
+  const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+
+  const activeMode = recoveryMode ? 'recovery' : mode;
+  const visibleError = error ?? (recoveryMode ? null : authError ?? null);
+  const visibleNotice =
+    notice ?? (recoveryMode ? 'Set a new password for your owner account.' : null);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,6 +36,7 @@ export function AdminAuth({ authError }: AdminAuthProps) {
     setLoading(true);
     setError(null);
     setNotice(null);
+    onClearAuthError?.();
 
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email: email.trim(),
@@ -40,6 +55,7 @@ export function AdminAuth({ authError }: AdminAuthProps) {
     setLoading(true);
     setError(null);
     setNotice(null);
+    onClearAuthError?.();
 
     const redirectTo = `${window.location.origin}${import.meta.env.BASE_URL}admin/`;
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
@@ -50,6 +66,30 @@ export function AdminAuth({ authError }: AdminAuthProps) {
       setError(resetError.message);
     } else {
       setNotice('Password recovery link sent if this email is registered.');
+    }
+    setLoading(false);
+  };
+
+  const handleUpdatePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase) return;
+    if (newPassword.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    setNotice(null);
+
+    const { error: updateError } = await supabase.auth.updateUser({
+      password: newPassword,
+    });
+
+    if (updateError) {
+      setError(updateError.message);
+    } else {
+      setNewPassword('');
+      onPasswordUpdated?.();
     }
     setLoading(false);
   };
@@ -82,27 +122,56 @@ export function AdminAuth({ authError }: AdminAuthProps) {
           </div>
         ) : (
           <>
-            {(error || authError) && (
+            {visibleError && (
               <div
                 role="alert"
                 className="mt-5 flex items-start gap-2 rounded-sm border border-red-300 bg-red-50 p-3 text-xs text-red-900"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{error || authError}</span>
+                <span>{visibleError}</span>
               </div>
             )}
 
-            {notice && (
+            {visibleNotice && (
               <div
                 role="status"
                 className="mt-5 flex items-start gap-2 rounded-sm border border-emerald-300 bg-emerald-50 p-3 text-xs text-emerald-950"
               >
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{notice}</span>
+                <span>{visibleNotice}</span>
               </div>
             )}
 
-            {mode === 'login' ? (
+            {activeMode === 'recovery' ? (
+              <form onSubmit={handleUpdatePassword} className="mt-6 space-y-4">
+                <div>
+                  <label
+                    htmlFor="new-password"
+                    className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#073D25]/85"
+                  >
+                    New Password
+                  </label>
+                  <input
+                    id="new-password"
+                    type="password"
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    className="min-h-[44px] w-full rounded-sm border border-[#073D25]/25 bg-white px-3.5 py-2 text-sm text-[#073D25]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-sm bg-[#073D25] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F2E5] hover:bg-[#0B5134] disabled:opacity-60 cursor-pointer"
+                >
+                  <KeyRound className="h-4 w-4 text-[#D9AD32]" aria-hidden="true" />
+                  {loading ? 'Updating...' : 'Update Password'}
+                </button>
+              </form>
+            ) : activeMode === 'login' ? (
               <form onSubmit={handleLogin} className="mt-6 space-y-4">
                 <div>
                   <label

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { Session } from '@supabase/supabase-js';
-import { BedDouble, CalendarDays, ClipboardList, LayoutDashboard, LogOut } from 'lucide-react';
+import { AlertCircle, BedDouble, CalendarDays, ClipboardList, LayoutDashboard, LogOut } from 'lucide-react';
 import { BrandEmblem } from '../components/BotanicalDivider';
 import { isSupabaseConfigured, supabase } from '../lib/supabaseClient';
 import { AdminAuth } from './AdminAuth';
@@ -15,12 +14,14 @@ import type { AdminAccommodation, BookingRecord } from './types';
 type AdminTab = 'dashboard' | 'calendar' | 'bookings' | 'rooms';
 
 export default function AdminApp() {
-  const [session, setSession] = useState<Session | null>(null);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [isRecoveryMode, setIsRecoveryMode] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(
     isSupabaseConfigured && Boolean(supabase)
   );
   const [isAuthorizedOwner, setIsAuthorizedOwner] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [dataError, setDataError] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<AdminTab>('dashboard');
   const [rooms, setRooms] = useState<AdminAccommodation[]>([]);
@@ -36,64 +37,112 @@ export default function AdminApp() {
     document.title = 'Owner Booking Desk | Fortune Nest';
   }, []);
 
-  const verifyOwnerAndLoad = useCallback(async (activeSession: Session | null) => {
-    if (!activeSession || !supabase) {
-      setIsAuthorizedOwner(false);
-      setCheckingAuth(false);
-      return;
-    }
-
-    const { data: ownerRow, error } = await supabase
-      .from('authorized_owners')
-      .select('user_id')
-      .eq('user_id', activeSession.user.id)
-      .maybeSingle();
-
-    if (error || !ownerRow) {
-      setIsAuthorizedOwner(false);
-      setAuthError('This account is not authorized for the Fortune Nest owner dashboard.');
-      await supabase.auth.signOut();
-      setCheckingAuth(false);
-      return;
-    }
-
-    setAuthError(null);
-    setIsAuthorizedOwner(true);
-    setCheckingAuth(false);
-  }, []);
-
-  const loadData = useCallback(async () => {
-    if (!supabase || !isAuthorizedOwner) return;
-    setLoadingData(true);
-    const [roomsRes, bookingsRes] = await Promise.all([
-      supabase.from('accommodations').select('*').order('sort_order', { ascending: true }),
-      supabase.from('bookings').select('*').order('check_in', { ascending: true }),
-    ]);
-
-    if (roomsRes.data) setRooms(roomsRes.data as AdminAccommodation[]);
-    if (bookingsRes.data) setBookings(bookingsRes.data as BookingRecord[]);
-    setLoadingData(false);
-  }, [isAuthorizedOwner]);
-
+  // Verify the JWT with getClaims() rather than trusting raw getSession().user,
+  // and keep DB lookups outside onAuthStateChange to avoid auth-lock deadlocks.
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) {
       return;
     }
 
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      verifyOwnerAndLoad(data.session);
-    });
+    let cancelled = false;
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-      verifyOwnerAndLoad(nextSession);
+    const loadVerifiedUser = async () => {
+      const { data, error } = await supabase!.auth.getClaims();
+      if (cancelled) return;
+      if (error || !data?.claims?.sub) {
+        setUserId(null);
+        setIsAuthorizedOwner(false);
+        setCheckingAuth(false);
+        return;
+      }
+      setUserId(data.claims.sub);
+    };
+
+    loadVerifiedUser();
+
+    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsRecoveryMode(true);
+      } else if (event === 'SIGNED_OUT') {
+        setIsRecoveryMode(false);
+        setUserId(null);
+        setIsAuthorizedOwner(false);
+        setRooms([]);
+        setBookings([]);
+        setDataError(null);
+        setCheckingAuth(false);
+        return;
+      } else if (event === 'USER_UPDATED') {
+        setIsRecoveryMode(false);
+      }
+      void loadVerifiedUser();
     });
 
     return () => {
+      cancelled = true;
       sub.subscription.unsubscribe();
     };
-  }, [verifyOwnerAndLoad]);
+  }, []);
+
+  useEffect(() => {
+    if (!userId || !supabase) {
+      return;
+    }
+
+    let cancelled = false;
+
+    supabase
+      .from('authorized_owners')
+      .select('user_id')
+      .eq('user_id', userId)
+      .maybeSingle()
+      .then(async ({ data: ownerRow, error }) => {
+        if (cancelled) return;
+
+        if (error) {
+          setIsAuthorizedOwner(false);
+          setAuthError(`Unable to verify owner authorization: ${error.message}`);
+          await supabase!.auth.signOut();
+          setCheckingAuth(false);
+          return;
+        }
+
+        if (!ownerRow) {
+          setIsAuthorizedOwner(false);
+          setAuthError('This account is not authorized for the Fortune Nest owner dashboard.');
+          await supabase!.auth.signOut();
+          setCheckingAuth(false);
+          return;
+        }
+
+        setAuthError(null);
+        setIsAuthorizedOwner(true);
+        setCheckingAuth(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  const loadData = useCallback(async () => {
+    if (!supabase || !isAuthorizedOwner) return;
+    setLoadingData(true);
+    setDataError(null);
+    const [roomsRes, bookingsRes] = await Promise.all([
+      supabase.from('accommodations').select('*').order('sort_order', { ascending: true }),
+      supabase.from('bookings').select('*').order('check_in', { ascending: true }),
+    ]);
+
+    if (roomsRes.error || bookingsRes.error) {
+      setDataError(
+        roomsRes.error?.message || bookingsRes.error?.message || 'Failed to load property data.'
+      );
+    }
+    if (roomsRes.data) setRooms(roomsRes.data as AdminAccommodation[]);
+    if (bookingsRes.data) setBookings(bookingsRes.data as BookingRecord[]);
+    setLoadingData(false);
+  }, [isAuthorizedOwner]);
 
   useEffect(() => {
     if (!isAuthorizedOwner || !supabase) return;
@@ -103,6 +152,13 @@ export default function AdminApp() {
       supabase.from('bookings').select('*').order('check_in', { ascending: true }),
     ]).then(([roomsRes, bookingsRes]) => {
       if (cancelled) return;
+      if (roomsRes.error || bookingsRes.error) {
+        setDataError(
+          roomsRes.error?.message || bookingsRes.error?.message || 'Failed to load property data.'
+        );
+      } else {
+        setDataError(null);
+      }
       if (roomsRes.data) setRooms(roomsRes.data as AdminAccommodation[]);
       if (bookingsRes.data) setBookings(bookingsRes.data as BookingRecord[]);
     });
@@ -119,8 +175,15 @@ export default function AdminApp() {
     );
   }
 
-  if (!session || !isAuthorizedOwner) {
-    return <AdminAuth authError={authError} />;
+  if (!userId || !isAuthorizedOwner || isRecoveryMode) {
+    return (
+      <AdminAuth
+        authError={authError}
+        recoveryMode={isRecoveryMode && Boolean(userId) && isAuthorizedOwner}
+        onClearAuthError={() => setAuthError(null)}
+        onPasswordUpdated={() => setIsRecoveryMode(false)}
+      />
+    );
   }
 
   const openNewBookingModal = (roomId?: string, checkInDate?: string) => {
@@ -208,6 +271,15 @@ export default function AdminApp() {
 
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        {dataError && (
+          <div
+            role="alert"
+            className="mb-5 flex items-start gap-2 rounded-sm border border-red-300 bg-red-50 p-3 text-xs text-red-900"
+          >
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{dataError}</span>
+          </div>
+        )}
         {loadingData && rooms.length === 0 ? (
           <p className="text-sm text-[#073D25]/75">Loading property data...</p>
         ) : (
