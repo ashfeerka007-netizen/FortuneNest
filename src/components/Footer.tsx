@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { buildWhatsAppUrl, siteConfig } from '../data/siteConfig';
 import { trackConversionEvent } from '../utils/analytics';
+import { assetUrl } from '../utils/assetUrl';
 import { BrandEmblem } from './BotanicalDivider';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -157,10 +158,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-xs text-[#F7F2E5]/70 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-center text-xs text-[#F7F2E5]/70 md:flex-row md:text-left">
           <p>
             &copy; {CURRENT_YEAR} Fortune Nest – Resort &amp; Service Villa. All rights reserved.
           </p>
+          <div className="flex items-center justify-center gap-2">
+            <span className="leading-none">Website designed and developed by</span>
+            <img
+              src={assetUrl('images/thinkinit-logo.png')}
+              alt="ThinkinIT — Innovate. Integrate. Elevate"
+              width={520}
+              height={172}
+              className="h-11 w-auto shrink-0 object-contain sm:h-12"
+              loading="lazy"
+            />
+          </div>
           <p>Thailakkunnu, Vythiri, Wayanad, Kerala</p>
         </div>
       </div>
