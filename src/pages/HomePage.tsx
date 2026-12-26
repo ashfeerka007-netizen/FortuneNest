@@ -80,8 +80,8 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
         <ResponsiveImage
           src="/images/hero-fortune-nest.jpg"
           alt="Fortune Nest Resort and Service Villa surrounded by lush green forest in Vythiri, Wayanad"
-          width={1280}
-          height={853}
+          width={1672}
+          height={941}
           sizes="100vw"
           priority
           className="absolute inset-0 h-full w-full object-cover object-[center_62%] sm:object-center"
