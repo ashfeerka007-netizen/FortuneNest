@@ -35,6 +35,16 @@ export default function AdminApp() {
 
   useEffect(() => {
     document.title = 'Owner Booking Desk | Fortune Nest';
+    let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.setAttribute('name', 'robots');
+      document.head.appendChild(robots);
+    }
+    robots.setAttribute('content', 'noindex, nofollow');
+    return () => {
+      robots?.remove();
+    };
   }, []);
 
   // Verify the JWT with getClaims() rather than trusting raw getSession().user,

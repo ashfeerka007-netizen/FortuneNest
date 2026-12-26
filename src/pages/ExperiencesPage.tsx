@@ -11,9 +11,9 @@ interface ExperiencesPageProps {
 
 export function ExperiencesPage({ onOpenBooking }: ExperiencesPageProps) {
   usePageMeta({
-    title: 'Experiences & Destinations | Fortune Nest – Vythiri, Wayanad',
+    title: 'Places to Visit Near Vythiri, Wayanad | Fortune Nest',
     description:
-      'Discover peaceful forest experiences at Fortune Nest and nearby Wayanad attractions including Pookode Lake, Lakkidi View Point, and En Ooru (Tribal Village), Lakkidi.',
+      'Discover peaceful forest experiences at Fortune Nest Resort and nearby Wayanad attractions including Pookode Lake, Lakkidi View Point, and En Ooru Tribal Village.',
     path: '/experiences/',
     breadcrumbs: [
       { name: 'Home', path: '/' },

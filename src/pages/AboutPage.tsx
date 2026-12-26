@@ -9,9 +9,9 @@ interface AboutPageProps {
 
 export function AboutPage({ onOpenBooking }: AboutPageProps) {
   usePageMeta({
-    title: 'About Us | Fortune Nest – Resort & Service Villa in Vythiri, Wayanad',
+    title: 'About Fortune Nest Resort | Service Villa in Vythiri, Wayanad',
     description:
-      'Discover the philosophy and peaceful forest ambience of Fortune Nest Resort and Service Villa in Thailakkunnu, Vythiri, Wayanad.',
+      'Discover the calm forest philosophy of Fortune Nest Resort & Service Villa in Thailakkunnu, Vythiri, Wayanad, Kerala — a nature retreat built for peaceful family stays.',
     path: '/about/',
     breadcrumbs: [
       { name: 'Home', path: '/' },

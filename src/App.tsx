@@ -11,6 +11,8 @@ import { AccommodationPage } from './pages/AccommodationPage';
 import { ContactPage } from './pages/ContactPage';
 import { ExperiencesPage } from './pages/ExperiencesPage';
 import { GalleryPage } from './pages/GalleryPage';
+import { GuideDetailPage } from './pages/GuideDetailPage';
+import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
 import { PoliciesPage } from './pages/PoliciesPage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -112,6 +114,10 @@ function AppShell() {
             />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/gallery/" element={<GalleryPage />} />
+            <Route path="/guides" element={<GuidesPage />} />
+            <Route path="/guides/" element={<GuidesPage />} />
+            <Route path="/guides/:slug" element={<GuideDetailPage />} />
+            <Route path="/guides/:slug/" element={<GuideDetailPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/contact/" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />

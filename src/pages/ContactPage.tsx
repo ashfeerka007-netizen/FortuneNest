@@ -8,9 +8,9 @@ import { trackConversionEvent } from '../utils/analytics';
 
 export function ContactPage() {
   usePageMeta({
-    title: 'Contact & Booking Enquiry | Fortune Nest – Vythiri, Wayanad',
+    title: 'Contact & Booking Enquiries | Fortune Nest Resort',
     description:
-      'Contact Fortune Nest Resort & Service Villa in Thailakkunnu, Vythiri, Wayanad via WhatsApp, phone, or online booking enquiry.',
+      'Contact Fortune Nest Resort & Service Villa in Thailakkunnu, Vythiri, Wayanad via WhatsApp, phone, or direct booking enquiry.',
     path: '/contact/',
     breadcrumbs: [
       { name: 'Home', path: '/' },

@@ -7,9 +7,9 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 export function GalleryPage() {
   usePageMeta({
-    title: 'Photo Gallery | Fortune Nest – Vythiri, Wayanad',
+    title: 'Property & Cottage Photo Gallery | Fortune Nest Wayanad',
     description:
-      'View authentic photographs of Fortune Nest Resort & Service Villa, cottages, forest walkways, and Wayanad surroundings.',
+      'View authentic photographs of Fortune Nest Resort & Service Villa, A-frame and forest-view cottages, garden walkways, and Wayanad surroundings.',
     path: '/gallery/',
     breadcrumbs: [
       { name: 'Home', path: '/' },

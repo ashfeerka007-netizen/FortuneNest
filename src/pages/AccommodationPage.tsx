@@ -10,9 +10,9 @@ interface AccommodationPageProps {
 
 export function AccommodationPage({ onOpenBooking }: AccommodationPageProps) {
   usePageMeta({
-    title: 'Accommodation | Fortune Nest – Vythiri, Wayanad',
+    title: 'Forest Cottages & Rooms in Vythiri | Fortune Nest Resort',
     description:
-      'Explore Rose Villa, Jasmine Villa, and Lotus Villa at Fortune Nest in Thailakkunnu, Vythiri, Wayanad.',
+      'Explore A-frame cottages, forest-view cottages, and valley view suites at Fortune Nest Resort in Thailakkunnu, Vythiri, Wayanad. Ideal for family stays and nature retreats.',
     path: '/accommodation/',
     breadcrumbs: [
       { name: 'Home', path: '/' },

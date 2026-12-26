@@ -32,11 +32,19 @@ export function AccommodationDetailPage({ onOpenBooking }: AccommodationDetailPa
   const [activeImage, setActiveImage] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
+  const seoTitlesBySlug: Record<string, string> = {
+    'a-frame-cottage': 'A-Frame Cottage in Vythiri, Wayanad | Fortune Nest',
+    'valley-forest-view-cottage': 'Forest View Cottage in Vythiri | Fortune Nest Wayanad',
+    'suite-room': 'Valley View Suite in Vythiri | Fortune Nest Resort',
+  };
+
   usePageMeta({
-    title: room ? `${room.name} | Fortune Nest, Vythiri` : 'Accommodation | Fortune Nest',
+    title: room
+      ? seoTitlesBySlug[room.slug] || `${room.name} | Fortune Nest, Vythiri`
+      : 'Forest Cottages & Rooms in Vythiri | Fortune Nest Resort',
     description: room
       ? room.shortDescription
-      : 'Explore accommodation at Fortune Nest in Vythiri, Wayanad.',
+      : 'Explore accommodation at Fortune Nest Resort in Vythiri, Wayanad.',
     path: room ? `/accommodation/${room.slug}/` : '/accommodation/',
     ogImage: room?.coverImage.src,
     breadcrumbs: room

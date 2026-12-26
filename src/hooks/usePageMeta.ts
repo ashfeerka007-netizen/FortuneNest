@@ -11,6 +11,8 @@ export interface PageMetaOptions {
   description: string;
   path: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
   breadcrumbs?: BreadcrumbCrumb[];
 }
 
@@ -29,6 +31,8 @@ export function usePageMeta({
   description,
   path,
   ogImage = '/images/hero-fortune-nest.jpg',
+  ogType = 'website',
+  noindex = false,
   breadcrumbs,
 }: PageMetaOptions) {
   useEffect(() => {
@@ -41,6 +45,7 @@ export function usePageMeta({
 
     document.title = title;
     setMetaTag('meta[name="description"]', 'name', 'description', description);
+    setMetaTag('meta[property="og:type"]', 'property', 'og:type', ogType);
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
     setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
@@ -48,6 +53,24 @@ export function usePageMeta({
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
     setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', absoluteImage);
+
+    // Optional Google Search Console verification tag (only injected when configured)
+    if (siteConfig.googleSearchConsoleVerification) {
+      setMetaTag(
+        'meta[name="google-site-verification"]',
+        'name',
+        'google-site-verification',
+        siteConfig.googleSearchConsoleVerification
+      );
+    }
+
+    // Robots directive (noindex strictly for admin/auth routes; remove if navigating back to public)
+    const existingRobots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (noindex) {
+      setMetaTag('meta[name="robots"]', 'name', 'robots', 'noindex, nofollow');
+    } else if (existingRobots) {
+      existingRobots.remove();
+    }
 
     let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -80,5 +103,5 @@ export function usePageMeta({
     } else if (existingScript) {
       existingScript.remove();
     }
-  }, [title, description, path, ogImage, breadcrumbs]);
+  }, [title, description, path, ogImage, ogType, noindex, breadcrumbs]);
 }

@@ -57,9 +57,9 @@ const whyChooseItems = [
 
 export function HomePage({ onOpenBooking }: HomePageProps) {
   usePageMeta({
-    title: 'Fortune Nest | Resort & Service Villa in Vythiri, Wayanad',
+    title: 'Fortune Nest Resort | Forest Stay in Vythiri, Wayanad',
     description:
-      'Fortune Nest – Resort and Service Villa in Thailakkunnu, Vythiri, Wayanad, Kerala. Nature • Peace • Silence. A peaceful forest-ambience retreat.',
+      'Discover a peaceful forest retreat in Vythiri, Wayanad. Explore A-frame cottages, forest-view accommodation and comfortable stays. Enquire directly.',
     path: '/',
   });
 

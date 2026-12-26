@@ -66,6 +66,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/guides/" className="hover:text-[#D9AD32] transition-colors">
+                  Vythiri Travel Guides
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact/" className="hover:text-[#D9AD32] transition-colors">
                   Contact &amp; Directions
                 </Link>
